@@ -1,0 +1,30 @@
+﻿<Window x:Class="Zadanie.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Zadanie"
+        Title="Lista zadań" Height="400" Width="400">
+    <Window.Resources>
+        <local:BoolToTextDecorationConverter x:Key="BoolToTextDecorationConverter"/>
+        <local:BoolToGrayConverter x:Key="BoolToGrayConverter"/>
+    </Window.Resources>
+    <StackPanel Margin="10">
+        <TextBox x:Name="TaskInput" Margin="0,0,0,10" Height="25"/>
+        <Button Content="Dodaj" Click="AddTask_Click" Width="80" Margin="0,0,0,10"/>
+        
+        <ListBox x:Name="TaskList" ItemsSource="{Binding Tasks}" Height="300">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal" Margin="0,2">
+                        <CheckBox IsChecked="{Binding IsDone, Mode=TwoWay}" Margin="0,0,5,0" />
+                        <TextBlock Text="{Binding Text}" 
+                                   TextDecorations="{Binding IsDone, Converter={StaticResource BoolToTextDecorationConverter}}"
+                                   Foreground="{Binding IsDone, Converter={StaticResource BoolToGrayConverter}}"
+                                   VerticalAlignment="Center"
+                                   Width="260"/>
+                        <Button Content="Usuń" Click="DeleteTask_Click" Margin="8,0,0,0"/>
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </StackPanel>
+</Window>
